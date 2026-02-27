@@ -32,6 +32,7 @@
     "cheerio": "^1.0.0",
     "lunr-languages": "^1.4.0",
     "mark.js": "^8.11.1",
+    "micromatch": "^4.0.8",
     "tslib": "^2.6.3"
   },
   "peerDependencies": {
@@ -62,6 +63,7 @@
     "@types/jest": "^29.4.0",
     "@types/lunr": "^2.3.3",
     "@types/mark.js": "^8.11.7",
+    "@types/micromatch": "^4.0.10",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "babel-jest": "^29.4.3",

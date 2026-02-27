@@ -1,3 +1,4 @@
+import micromatch from "micromatch";
 import fs from "fs";
 import path from "path";
 import util from "util";
@@ -82,6 +83,7 @@ type MyOptions = {
   language: string | string[];
   style?: "none";
   maxSearchResults: number;
+  exclude: string[];
   lunr: {
     tokenizerSeparator?: string;
     k1: number;
@@ -140,6 +142,8 @@ const optionsSchema = Joi.object({
 
   maxSearchResults: Joi.number().integer().min(1).default(8),
 
+  exclude: Joi.array().items(Joi.string()).default([]),
+
   lunr: Joi.object({
     tokenizerSeparator: Joi.object().regex(),
     b: Joi.number().min(0).max(1).default(0.75),
@@ -164,6 +168,7 @@ export default function cmfcmfDocusaurusSearchLocal(
     language,
     style,
     maxSearchResults,
+    exclude,
     lunr: {
       tokenizerSeparator: lunrTokenizerSeparator,
       k1,
@@ -361,6 +366,13 @@ export const tokenize = (input) => lunr.tokenizer(input)
             // Do not index error page.
             return [];
           }
+
+          if (exclude.length > 0) {
+            if (micromatch.isMatch(route, exclude)) {
+              return [];
+            }
+          }
+
           if (indexDocs) {
             for (const docsPlugin of docsPlugins.values()) {
               const docsBasePath = trimLeadingSlash(
